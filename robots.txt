@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://exhibitnest.firmbinder.com/sitemap.xml

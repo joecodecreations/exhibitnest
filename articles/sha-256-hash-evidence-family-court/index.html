@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eXRMIemH8ycSGfRQKJcT6jTC8BGsBG1BpJqkOxCfE+w=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://app.courtbriefly.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self' https://app.custodycommander.com https://app.courtbriefly.com; frame-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHA-256 Hashes for Digital Evidence in Family Court, in Plain English | ExhibitNest</title><meta name="description" content="What a SHA-256 hash means for digital evidence in family court: what a hash value proves and doesn’t, how to check one yourself, and how to keep a hash log."><link rel="canonical" href="https://custodycommander.com/articles/sha-256-hash-evidence-family-court/"><meta property="og:title" content="SHA-256 Hashes for Digital Evidence in Family Court, in Plain English | ExhibitNest"><meta property="og:description" content="What a SHA-256 hash means for digital evidence in family court: what a hash value proves and doesn’t, how to check one yourself, and how to keep a hash log."><meta property="og:url" content="https://exhibitnest.firmbinder.com/articles/sha-256-hash-evidence-family-court/"><meta property="og:image" content="https://exhibitnest.firmbinder.com/icon.png"><meta property="og:type" content="website"><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/styles.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SHA-256 Hashes for Digital Evidence in Family Court, in Plain English", "description": "What a SHA-256 hash means for digital evidence in family court: what a hash value proves and doesn\u2019t, how to check one yourself, and how to keep a hash log.", "author": {"@type": "Organization", "name": "Custody Commander"}, "publisher": {"@type": "Organization", "name": "Firmbinder LLC"}, "isBasedOn": "https://custodycommander.com/articles/sha-256-hash-evidence-family-court/", "mainEntityOfPage": "https://custodycommander.com/articles/sha-256-hash-evidence-family-court/"}</script><script defer src="/analytics.js"></script></head><body style="--accent:#087F70;--wash:#e7eee9"><div class="wrap"><nav><a class="logo" href="/"><img src="/icon.png" width="44" height="44" alt="">ExhibitNest</a><div class="navlinks"><a href="/articles/">Resource library</a><a href="/#faq">Questions</a><a href="https://firmbinder.com/">Firmbinder LLC</a></div><div class="store-links" aria-label="Store availability"><span>Apple App Store · Coming soon</span><span>Google Play · Coming soon</span></div></nav><main><article class="reading"><h1>SHA-256 Hashes for Digital Evidence in Family Court, in Plain English</h1><p class="source-note">From the Custody Commander educational library, published by Firmbinder LLC. <a href="https://custodycommander.com/articles/sha-256-hash-evidence-family-court/">Read the original article and its latest updates</a>. References to Custody Commander describe the full product, not the upcoming ExhibitNest app.</p>
+<p>Maybe you saw “SHA-256” printed at the bottom of an evidence export. Maybe the other parent’s lawyer said the “hash values don’t match.” Or maybe you’re worried the other side will claim you edited your photos and screenshots, and someone told you a SHA-256 hash is how digital evidence is protected in family court. It sounds like computer-science homework, but the idea is simple once someone explains it without jargon.</p>
+<p>This guide explains what a hash is, what a hash value can and can’t prove about evidence, why two copies of the same photo can have different hashes, how to calculate one yourself for free, and how to keep a simple hash log. None of it requires special software or a technical background.</p>
+
+<h2>What is a SHA-256 hash, in plain English?</h2>
+<p>A SHA-256 hash is a fingerprint of a file. A math formula reads every bit of the file and produces a 64-character code made of the numbers 0 to 9 and the letters a to f. The same file always produces the same code, on any computer, today or years from now.</p>
+<p>Change anything in the file, even one character, and the fingerprint changes completely. Here’s a real example. A tiny text file containing exactly “Pickup moved to 6 p.m.” and one containing “Pickup moved to 7 p.m.” produce these hashes (shown in groups of eight characters to make them easier to read):</p>
+<div class="example"><p class="example-label">Example: one character changed</p><p>“Pickup moved to 6 p.m.” → f6c87e98 6f0eceaf 9809fbb5 35359ea2 2091e887 a7919e8a 60462bbc c8c24580</p><p>“Pickup moved to 7 p.m.” → fefc446c 468353db 65d92a85 dcb5b9e8 bc53e2a3 d420e1de 6cf10d9a 9564ce14</p></div>
+<p>Two more things to know. A hash is one-way: nobody can rebuild your photo or video from its hash, so sharing a hash value doesn’t hand over the file itself. And SHA-256 belongs to a published family of hash standards that is widely used to verify software downloads, secure websites and check copies in digital forensics.</p>
+
+<h2>What does a hash value prove about evidence, and what doesn’t it?</h2>
+<p>A matching hash shows a file is bit-for-bit identical to the file that was hashed earlier. That’s all hash value evidence shows, and it’s both more useful and more limited than many people think.</p>
+<table>
+<thead><tr><th>A matching hash can show</th><th>A hash cannot show</th></tr></thead>
+<tbody>
+<tr><td>A copy is identical to the original file</td><td>Who created the content or sent the message</td></tr>
+<tr><td>A file hasn’t changed since the hash was recorded</td><td>That a screenshot wasn’t edited before it was hashed</td></tr>
+<tr><td>Your export matches the one you gave the other side</td><td>When the file was created, unless a dated record shows it</td></tr>
+<tr><td>Nothing was added to or removed from a log afterward</td><td>That the content is true, or what it means</td></tr>
+</tbody>
+</table>
+<p>The key idea is that a hash protects a file only from the moment it was taken. If you hash a photo the day you take it and record that hash in a dated log, you can later show the photo hasn’t changed since that day. If you hash a screenshot six months later, the hash says nothing about those six months.</p>
+<aside class="tip"><p><strong>Tip:</strong> Hash originals as early as you can, ideally the same day you save them from your phone, and before you crop, convert, rename into folders or share anything. Work on copies; leave the originals alone.</p></aside>
+
+<h2>Why do two copies of the same photo have different hashes?</h2>
+<p>Because they aren’t actually the same file. Anything that rewrites the bytes changes the hash, and lots of ordinary actions do that without changing what you see on the screen.</p>
+<ul>
+<li><strong>Sending it through an app.</strong> Many texting apps, email services and social media sites compress photos and videos.</li>
+<li><strong>Converting the format.</strong> Turning an iPhone HEIC photo into a JPEG creates a new file with a new hash.</li>
+<li><strong>Editing at all.</strong> Cropping, rotating, brightening or marking up a picture, then saving it.</li>
+<li><strong>Screenshotting a photo.</strong> A screenshot is a brand-new image, not a copy.</li>
+</ul>
+<p>Some things don’t change the hash: renaming a file, moving it to another folder, or copying it exactly to a USB drive or cloud storage that doesn’t alter files. The hash is calculated from the contents, not the file name.</p>
+<p>So if someone says “the hashes don’t match,” it means the two files are different, not necessarily that anyone faked anything. The useful question is which file is the original and what happened between the two.</p>
+
+<h2>How do you check a SHA-256 hash yourself?</h2>
+<p>Every Mac and Windows computer can do it for free with tools that are already installed. You type one short command, point it at the file, and it prints the 64-character hash.</p>
+<ol class="step-list">
+<li><strong>On a Mac:</strong> open Terminal (search for it with Spotlight), type “shasum -a 256” followed by a space, drag the file into the window, and press Return.</li>
+<li><strong>On Windows:</strong> open PowerShell, type “Get-FileHash” followed by a space and the file’s path in quotes, and press Enter. SHA-256 is the default. In Command Prompt, “certutil -hashfile” followed by the path and “SHA256” does the same.</li>
+<li><strong>On Linux:</strong> run “sha256sum” followed by the file name.</li>
+<li><strong>Compare carefully.</strong> Check all 64 characters, not just the first few. The easiest way is to paste both values into one document and use Find to search for one of them.</li>
+</ol>
+<p>Calculating a hash only reads the file; it doesn’t change it. Still, run it on a copy if you’re nervous, since an exact copy has the same hash anyway.</p>
+
+<h2>How do you keep a hash log for your evidence?</h2>
+<p>A hash log is a simple table that records each original file, where it came from and its hash, on the day you saved it. It turns “trust me, I didn’t change it” into something anyone can check.</p>
+<ul class="checklist">
+<li>File name and a short description of what it is</li>
+<li>Where it came from (your phone, your email account, a school portal)</li>
+<li>The date it was captured or downloaded</li>
+<li>The date you calculated the hash</li>
+<li>The full SHA-256 value</li>
+<li>Where the original is stored (phone, external drive, cloud folder)</li>
+</ul>
+<div class="example"><p class="example-label">Sample hash log entry</p><p>IMG_4021.HEIC · Photo of the exchange parking lot · From my phone · Taken 5/2/2026 · Hashed 5/2/2026 · SHA-256: [all 64 characters] · Original on phone and backup drive</p></div>
+<p>Save dated copies of the log as you add to it, and keep it with your capture notes. Our guide to <a href="https://custodycommander.com/articles/preserve-digital-evidence-before-it-disappears/">preserving digital evidence before it disappears</a> covers the capture side, and <a href="https://custodycommander.com/articles/prove-digital-evidence-not-altered/">how to prove digital evidence hasn’t been altered</a> shows how hashes fit with metadata and testimony.</p>
+
+<h2>How do family courts treat SHA-256 hashes on digital evidence?</h2>
+<p>As supporting information, not a replacement for testimony. In most courts, whoever offers evidence must show it is what they claim it is, usually through testimony from someone with knowledge, like the person who took the photo or received the message.</p>
+<p>A hash can back that testimony up: “This is the photo I took on May 2. I recorded its hash that day, and the copy in front of you has the same hash.” The federal rules of evidence and some states’ rules also allow certain electronic records and copied data to be authenticated with a written certification from a qualified person, and hash values are the usual way to show a copy matches the original. Whether and how that applies in your family court varies, and many family judges rarely see hash values, so be ready to explain yours in one or two plain sentences. Our guide to <a href="https://custodycommander.com/articles/authenticate-screenshot-for-court/">authenticating a screenshot for court</a> covers the testimony side.</p>
+<aside class="caution"><p><strong>Watch out:</strong> Never present a hash as proof that content is true, and never hash a file you edited as if it were the original. If the other side seriously claims evidence was fabricated, or a phone may need to be examined, talk with a licensed attorney where you live about whether a qualified forensic examiner makes sense.</p></aside>
+
+<p><strong>Working with an attorney or paralegal?</strong> Send them <a href="https://courtbriefly.com/articles/hash-values-in-litigation/" data-track="article_courtbriefly_link">how hash values are used in litigation</a> on CourtBriefly, our sister site for legal teams.</p>
+<h2>How Custody Commander helps</h2>
+<p>Keeping a hash log by hand works, but it means running commands file by file and copying 64-character strings into a spreadsheet without a typo. <a href="https://custodycommander.com/evidence-helper.html">Evidence Helper</a> does the fingerprinting as part of organizing. Your uploaded originals are preserved untouched and hashed, and you set the date each item happened, tag it and map it to the issues in your case. When you export, you get a print-ready PDF that is exhibit-numbered and case-captioned and lists each file’s SHA-256, built from your records with no AI involved, plus an Evidence Index.</p>
+<p>For text messages, Message Extractor adds a SHA-256 digest that fingerprints the finished message log, along with an authentication declaration template you complete yourself. Neither tool makes evidence admissible or proves what it means; they give you clean, checkable records. You can start on the free plan with no card, or try Full Suite free for 3 days (card required; cancel before it ends and you pay nothing).</p>
+<p class="cta-inline"><a href="#signup">Try Evidence Helper free</a></p>
+</article></main><footer><span>© 2026 Firmbinder LLC. Educational information. Not legal advice.</span><a href="https://custodycommander.com/privacy.html">Privacy</a><a href="https://custodycommander.com/terms.html">Terms</a><a href="https://firmbinder.com/#contact">Support</a><a href="https://app.custodycommander.com/delete-account">Account deletion</a></footer></div></body></html>
